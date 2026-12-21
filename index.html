@@ -43,6 +43,18 @@ li:hover{border-color:#713039;background:linear-gradient(105deg,#171114,#0b0b0d)
 @media(max-width:700px){.panel{padding:15px}.leaderboard-head{display:none}li{grid-template-columns:minmax(0,1fr) repeat(3,minmax(56px,.55fr));gap:5px;min-height:39px;padding:5px 7px}.number{width:16px;font-size:11px}.member-info{gap:3px}.player-line{gap:5px}.skin{width:27px;height:27px}.member-stat{font-size:7px;letter-spacing:0}.member-stat strong{font-size:11px}.role{grid-column:1}}
 @media(max-width:420px){main{padding-top:12px}.banner{max-height:190px}.panel{padding:11px}li{grid-template-columns:minmax(0,1fr) repeat(3,minmax(48px,.5fr));gap:4px;padding:4px 5px}.member-stat{font-size:6px;letter-spacing:0}.member-stat strong{font-size:10px}.name{font-size:11px}.skin{width:25px;height:25px}}
 @media(prefers-reduced-motion:reduce){#typing-title::after{animation:none;opacity:1}.banner,header,.panel,footer,#members li{animation:none;opacity:1;transform:none}}
+
+.tools-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:9px}
+.sort-label{color:#92929a;font-size:11px;font-weight:700}
+.tools-row select,.tools-row button{min-height:32px;border:1px solid #343438;border-radius:6px;background:#101012;color:#eee;padding:6px 10px;font:inherit;font-size:11px;cursor:pointer;transition:border-color .18s,background .18s,transform .18s}
+.tools-row select:focus,.tools-row button:focus-visible{outline:2px solid #e32636;outline-offset:2px}
+.tools-row button:hover,.tools-row select:hover{border-color:#e32636;background:#1b1012}
+.tools-row button:active{transform:scale(.97)}
+li{cursor:pointer}
+li:focus-visible{outline:2px solid #e32636;outline-offset:2px}
+li.selected{border-color:#e32636;background:linear-gradient(105deg,#211014,#100c0e);box-shadow:0 0 0 1px #e3263628}
+li.selected .name{color:#ff9aa2}
+@media(max-width:420px){.tools-row{gap:6px}.tools-row select,.tools-row button{font-size:10px;padding:6px 8px}}
 </style>
 </head>
 <body>
@@ -54,6 +66,17 @@ li:hover{border-color:#713039;background:linear-gradient(105deg,#171114,#0b0b0d)
     <div class="topline"><h2 id="members-heading">Members</h2><span class="count" id="count">36 MEMBERS</span></div>
     <label for="search" style="position:absolute;left:-9999px">Search members</label>
     <input id="search" type="search" placeholder="Search members…" autocomplete="off">
+    <div class="tools-row" aria-label="Leaderboard controls">
+      <label class="sort-label" for="sort-by">Sort by</label>
+      <select id="sort-by" aria-label="Sort members by">
+        <option value="overall">Overall score</option>
+        <option value="melee">Melee</option>
+        <option value="jump">Jump Resets</option>
+        <option value="shield">ShieldBreaks</option>
+      </select>
+      <button type="button" id="boost-toggle" aria-pressed="false">Hide boosted</button>
+      <button type="button" id="reset-view">Reset</button>
+    </div>
     <div class="leaderboard-head"><span>Player</span><span>Melee</span><span>Jump Resets</span><span>Shield Breaks</span></div>
     <ul id="members">
       <li><div class="member-info"><div class="player-line"><span class="number">01</span><img class="skin" src="https://mc-heads.net/avatar/CraneBane/48" alt="" loading="lazy" onerror="this.hidden=true"><span class="name">CraneBane</span></div><div class="member-stats"><span class="member-stat">Melee <strong>97</strong></span><span class="member-stat">Jump Resets <strong>80</strong></span><span class="member-stat">ShieldBreaks <strong>100</strong></span></div></div></li>
@@ -157,16 +180,70 @@ li:hover{border-color:#713039;background:linear-gradient(105deg,#171114,#0b0b0d)
   draw();
 })();
 const search=document.getElementById('search');
-const items=[...document.querySelectorAll('#members li')];
-items.forEach((item,index)=>item.style.setProperty('--item-index',index));
+const list=document.getElementById('members');
+const items=[...list.querySelectorAll('li')];
 const count=document.getElementById('count');
 const empty=document.getElementById('empty');
-search.addEventListener('input',()=>{
-  const q=search.value.trim().toLowerCase(); let n=0;
-  items.forEach(item=>{const ok=item.textContent.toLowerCase().includes(q);item.hidden=!ok;if(ok)n++;});
-  count.textContent=`${n} / ${items.length} MEMBERS`;
-  empty.style.display=n?'none':'block';
+const sortBy=document.getElementById('sort-by');
+const boostToggle=document.getElementById('boost-toggle');
+const resetView=document.getElementById('reset-view');
+const originalOrder=[...items];
+let hideBoosted=false;
+const statValues=item=>[...item.querySelectorAll('.member-stat strong')].map(el=>el.textContent.trim());
+const score=item=>{
+  const values=statValues(item);
+  if(values.some(value=>value.toLowerCase()==='boosted')) return -1;
+  const nums=values.map(value=>Number(value)||0);
+  if(sortBy.value==='melee') return nums[0]||0;
+  if(sortBy.value==='jump') return nums[1]||0;
+  if(sortBy.value==='shield') return nums[2]||0;
+  return nums.reduce((sum,value)=>sum+value,0);
+};
+const render=()=>{
+  const query=search.value.trim().toLowerCase();
+  const sorted=[...originalOrder].sort((a,b)=>score(b)-score(a));
+  sorted.forEach((item,index)=>{
+    list.appendChild(item);
+    item.querySelector('.number').textContent=String(index+1).padStart(2,'0');
+    const boosted=statValues(item).some(value=>value.toLowerCase()==='boosted');
+    const matches=item.textContent.toLowerCase().includes(query);
+    item.hidden=!matches||(hideBoosted&&boosted);
+  });
+  const visible=sorted.filter(item=>!item.hidden).length;
+  count.textContent=`${visible} / ${items.length} MEMBERS`;
+  empty.style.display=visible?'none':'block';
+};
+items.forEach((item,index)=>{
+  item.style.setProperty('--item-index',index);
+  item.tabIndex=0;
+  item.setAttribute('aria-label',item.querySelector('.name').textContent+' leaderboard row. Click to highlight.');
+  const toggleSelected=()=>item.classList.toggle('selected');
+  item.addEventListener('click',event=>{
+    if(event.target.closest('button,a,input,select')) return;
+    toggleSelected();
+  });
+  item.addEventListener('keydown',event=>{
+    if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleSelected();}
+  });
 });
+search.addEventListener('input',render);
+sortBy.addEventListener('change',render);
+boostToggle.addEventListener('click',()=>{
+  hideBoosted=!hideBoosted;
+  boostToggle.textContent=hideBoosted?'Show boosted':'Hide boosted';
+  boostToggle.setAttribute('aria-pressed',String(hideBoosted));
+  render();
+});
+resetView.addEventListener('click',()=>{
+  search.value='';
+  sortBy.value='overall';
+  hideBoosted=false;
+  boostToggle.textContent='Hide boosted';
+  boostToggle.setAttribute('aria-pressed','false');
+  items.forEach(item=>item.classList.remove('selected'));
+  render();
+});
+render();
 </script>
 </body>
 </html>
