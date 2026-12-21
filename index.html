@@ -83,7 +83,7 @@ li{min-height:48px}
 .role{font-size:9px;color:#ff9aa2;border:1px solid #8e2029;border-radius:999px;padding:2px 6px;white-space:nowrap;align-self:flex-start;grid-column:1}
 #empty{display:none;color:var(--muted);padding:18px 2px 0}
 @media(max-width:700px){.panel{padding:15px}.leaderboard-head{display:none}li{grid-template-columns:minmax(0,1fr) repeat(3,minmax(56px,.55fr));gap:5px;min-height:39px;padding:5px 7px}.number{width:16px;font-size:11px}.member-info{gap:3px}.player-line{gap:5px}.skin{width:27px;height:27px}.member-stat{font-size:7px;letter-spacing:0}.member-stat strong{font-size:11px}.role{grid-column:1}}
-@media(max-width:420px){main{padding-top:12px}.banner{max-height:190px}.panel{padding:11px}li{grid-template-columns:minmax(0,1fr) repeat(3,minmax(48px,.5fr));gap:4px;padding:4px 5px}.member-stat{font-size:6px;letter-spacing:0}.member-stat strong{font-size:10px}.name{font-size:11px}.skin{width:25px;height:25px}}
+@media(max-width:420px){main{padding-top:12px}.panel{padding:11px}li{grid-template-columns:minmax(0,1fr) repeat(3,minmax(48px,.5fr));gap:4px;padding:4px 5px}.member-stat{font-size:6px;letter-spacing:0}.member-stat strong{font-size:10px}.name{font-size:11px}.skin{width:25px;height:25px}}
 @media(prefers-reduced-motion:reduce){body::before,body::after{animation:none}#typing-title::after{animation:none;opacity:1}.banner,header,.panel,footer,#members li{animation:none;opacity:1;transform:none}}
 
 .tools-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:9px}
@@ -120,7 +120,6 @@ li.selected .name{color:#ff9aa2}
 :root{--red:#ff3348;--panel:#0c100e;--line:#315b3b}
 body{background:radial-gradient(ellipse at 12% 18%,#174b2a 0%,transparent 34%),radial-gradient(ellipse at 88% 68%,#4b1019 0%,transparent 38%),radial-gradient(ellipse at 50% 100%,#5b42151c 0%,transparent 42%),#030504}
 body::before{background:radial-gradient(circle at 25% 35%,#ff30452a 0,transparent 22%),radial-gradient(circle at 76% 58%,#1dbb6528 0,transparent 25%),radial-gradient(circle at 50% 8%,#ffd36a12 0,transparent 19%);filter:blur(30px)}
-.banner{border:0!important;mix-blend-mode:screen;opacity:.91;filter:saturate(1.22) contrast(1.08) drop-shadow(0 8px 18px #e4bd5930);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 9%,#000 88%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0%,#000 9%,#000 88%,transparent 100%);transition:filter .5s ease}
 .banner:hover{filter:saturate(1.42) contrast(1.1) drop-shadow(0 0 22px #2ba85a55)}
 h1{background:linear-gradient(180deg,#fff9e8 0%,#ffe0a0 36%,#b9f4ca 72%,#fff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 25px #f4c75b42}
 .subtitle{color:#c7d9cb}
@@ -143,49 +142,11 @@ input:focus{border-color:#40bd70;box-shadow:0 0 0 2px #40bd7033,0 0 14px #40bd70
 @keyframes winter-border-flow{to{background-position:220% 0}}
 @keyframes winter-card-in{from{opacity:.65;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @keyframes winter-decor-float{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-10px) rotate(4deg)}}
-@media(max-width:700px){.holiday-corners::before,.holiday-corners::after{display:none}.banner{max-height:240px}}
-@media(prefers-reduced-motion:reduce){li,li::before,.holiday-corners::before,.holiday-corners::after{animation:none!important}.banner{transition:none}}
-/* 187-winter-polish */
+@media(max-width:700px){.holiday-corners::before,.holiday-corners::after{display:none}}
+@media(prefers-reduced-motion:reduce){li,li::before,.holiday-corners::before,.holiday-corners::after{animation:none!important}}
 
-
-/* Ultra-soft banner integration: dissolve the artwork into the ambient page */
-.banner{
-  width:min(100%,980px);
-  margin-inline:auto;
-  opacity:.58;
-  mix-blend-mode:screen;
-  -webkit-mask-image:radial-gradient(ellipse 78% 76% at 50% 49%,#000 24%,rgba(0,0,0,.82) 43%,rgba(0,0,0,.42) 66%,transparent 91%);
-  mask-image:radial-gradient(ellipse 78% 76% at 50% 49%,#000 24%,rgba(0,0,0,.82) 43%,rgba(0,0,0,.42) 66%,transparent 91%);
-  filter:saturate(.9) contrast(.98) brightness(.82) blur(.35px);
-  animation:banner-dissolve 13s ease-in-out infinite;
-}
-@keyframes banner-dissolve{
-  0%,100%{opacity:.48;filter:saturate(.82) contrast(.96) brightness(.76) blur(.55px);transform:scale(.99)}
-  35%{opacity:.66;filter:saturate(1.02) contrast(1) brightness(.88) blur(.25px);transform:scale(1.006)}
-  70%{opacity:.54;filter:saturate(.9) contrast(.98) brightness(.81) blur(.45px);transform:scale(.998)}
-}
-.banner:hover{opacity:.72;filter:saturate(1.05) contrast(1.02) brightness(.92) blur(0);transition:opacity .7s ease,filter .7s ease}
 @media(prefers-reduced-motion:reduce){.banner{animation:none;opacity:.56;transform:none;filter:saturate(.9) contrast(.98) brightness(.82)}}
- 
-/* Seamless animated banner blend — preserve the artwork, soften its edges into the page */
-.banner{
-  position:relative;
-  border:0!important;
-  background:transparent;
-  mix-blend-mode:screen;
-  opacity:.82;
-  -webkit-mask-image:radial-gradient(ellipse 94% 92% at 50% 48%,#000 57%,rgba(0,0,0,.88) 72%,transparent 100%);
-  mask-image:radial-gradient(ellipse 94% 92% at 50% 48%,#000 57%,rgba(0,0,0,.88) 72%,transparent 100%);
-  filter:saturate(1.16) contrast(1.06) drop-shadow(0 0 16px #2e9c5830);
-  animation:banner-winter-blend 9s ease-in-out infinite alternate;
-  transition:filter .5s ease,opacity .5s ease;
-}
-@keyframes banner-winter-blend{
-  0%{opacity:.72;filter:saturate(1.08) contrast(1.03) brightness(.94) drop-shadow(0 0 10px #23854a22);transform:scale(.995)}
-  50%{opacity:.88;filter:saturate(1.2) contrast(1.07) brightness(1.04) drop-shadow(0 0 21px #d5b65a35);transform:scale(1.008)}
-  100%{opacity:.78;filter:saturate(1.12) contrast(1.04) brightness(.98) drop-shadow(0 0 15px #b52b3c2b);transform:scale(1)}
-}
-.banner:hover{opacity:.96;filter:saturate(1.28) contrast(1.08) drop-shadow(0 0 24px #37b96b44)}
+
 @media(prefers-reduced-motion:reduce){
   .banner{animation:none;opacity:.84;transform:none;transition:none}
 }
