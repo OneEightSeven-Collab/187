@@ -559,7 +559,7 @@ const showPlayerProfile=item=>{
   const region=item.querySelector('.region-tag')?.textContent.trim()||'Unknown';
   const avatar=item.querySelector('.skin')?.src||'';
   const stats=[...item.querySelectorAll('.member-stat')].map(el=>el.textContent.trim());
-  profileResults.innerHTML='<div class="profile-card-head"><img src="'+escapeHtml(avatar)+'" alt=""><div><span class="profile-eyebrow">187 MEMBER PROFILE</span><h3>'+escapeHtml(name)+'</h3><span class="profile-region">'+escapeHtml(region)+'</span></div><button type="button" class="profile-close" aria-label="Close profile">×</button></div><div class="profile-stat-grid">'+stats.map(stat=>{const split=stat.match(/^(Melee|Jump Resets|ShieldBreaks)\\s+(.+)$/);return '<div class="profile-stat"><span>'+escapeHtml(split?split[1]:stat)+'</span><strong>'+escapeHtml(split?split[2]:'—')+'</strong></div>';}).join('')+'</div>';
+  profileResults.innerHTML='<div class="profile-card-head"><img src="'+escapeHtml(avatar)+'" alt=""><div><span class="profile-eyebrow">187 MEMBER PROFILE</span><h3>'+escapeHtml(name)+'</h3><span class="profile-region">'+escapeHtml(region)+'</span></div><button type="button" class="profile-close" aria-label="Close profile">×</button></div><div class="profile-stat-grid">'+stats.map(stat=>{const split=stat.match(/^(Melee|Jump Resets|ShieldBreaks)\s+(.+)$/);return '<div class="profile-stat"><span>'+escapeHtml(split?split[1]:stat)+'</span><strong>'+escapeHtml(split?split[2]:'—')+'</strong></div>';}).join('')+'</div>';
   profileResults.classList.add('visible');
   profileResults.querySelector('.profile-close').addEventListener('click',()=>showPlayerProfile(null));
 };
