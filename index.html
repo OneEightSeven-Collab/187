@@ -147,6 +147,36 @@ input:focus{border-color:#40bd70;box-shadow:0 0 0 2px #40bd7033,0 0 14px #40bd70
 @media(prefers-reduced-motion:reduce){li,li::before,.holiday-corners::before,.holiday-corners::after{animation:none!important}.banner{transition:none}}
 /* 187-winter-polish */
 
+
+/* Dedicated festive official-account feature card */
+.directory-layout{display:grid;grid-template-columns:minmax(230px,285px) minmax(0,1fr);align-items:start;gap:22px;margin-top:10px}
+.directory-main{min-width:0}
+.official-account{position:relative;isolation:isolate;overflow:hidden;min-height:430px;padding:22px 18px 18px;text-align:center;border:1px solid #d4ad58;border-radius:18px;background:radial-gradient(ellipse at 50% 0%,#285d35 0%,transparent 48%),radial-gradient(ellipse at 50% 100%,#6c1725 0%,transparent 48%),linear-gradient(155deg,#10291b 0%,#0b100d 48%,#230d13 100%);box-shadow:inset 0 0 0 3px #e9cb7930,inset 0 0 30px #e8c46a16,0 0 24px #d8a94322,0 14px 38px #0009;animation:official-card-enter .8s ease both}
+.official-account::before{content:"";position:absolute;inset:8px;border:1px solid #d5b76688;border-radius:12px;pointer-events:none;z-index:-1}
+.official-account::after{content:"";position:absolute;inset:-50% -20%;z-index:-1;pointer-events:none;background:linear-gradient(115deg,transparent 42%,#ffffff0c 49%,transparent 56%);transform:translateX(-60%);animation:official-shimmer 7s ease-in-out infinite}
+.official-topline{display:flex;justify-content:space-between;align-items:center;color:#f3d68d;font-size:10px;font-weight:900;letter-spacing:2px}
+.official-topline span:last-child{color:#b9f1c6;text-shadow:0 0 10px #45ce7966}
+.official-garland{margin:12px -5px 4px;padding:7px 0;border-top:1px solid #d9b65b77;border-bottom:1px solid #d9b65b77;color:#f4d68a;letter-spacing:5px;font-size:16px;text-shadow:0 0 12px #e9b94e66}
+.official-avatar-wrap{position:relative;display:grid;place-items:center;width:146px;height:146px;margin:20px auto 13px;border-radius:50%;background:radial-gradient(circle,#f5d98d22 0 46%,transparent 68%);border:2px solid #d9b85f;box-shadow:0 0 0 6px #d9b85f18,0 0 30px #d9b85f44,0 0 48px #25894c22;animation:official-avatar-glow 3s ease-in-out infinite alternate}
+.official-avatar{width:112px;height:112px;image-rendering:pixelated;object-fit:contain;filter:drop-shadow(0 5px 10px #000b)}
+.avatar-sparkle{position:absolute;right:2px;top:4px;color:#fff1b4;font-size:28px;text-shadow:0 0 12px #ffdb72;animation:official-sparkle 2s ease-in-out infinite}
+.official-kicker{color:#e8c979;font-size:10px;font-weight:900;letter-spacing:3px}
+.official-account h2{margin:8px 0 10px;color:#fff3d3;font-size:clamp(17px,1.5vw,21px);letter-spacing:.3px;text-shadow:0 0 15px #e9c66b55;overflow-wrap:anywhere}
+.official-divider{display:flex;align-items:center;justify-content:center;gap:9px;color:#f0d17b;font-size:13px}
+.official-divider i{display:block;width:58px;height:1px;background:linear-gradient(90deg,transparent,#e4c16a,transparent)}
+.official-status{display:inline-flex;align-items:center;gap:7px;margin-top:15px;padding:8px 10px;border:1px solid #4b9d61;border-radius:999px;background:#12321eaa;color:#c9f2d1;font-size:9px;font-weight:800;letter-spacing:1px}
+.status-dot{width:7px;height:7px;border-radius:50%;background:#55df83;box-shadow:0 0 9px #55df83;animation:status-pulse 1.8s ease-in-out infinite}
+.official-gifts{display:flex;justify-content:center;gap:25px;margin:18px 0 8px;font-size:25px;filter:drop-shadow(0 0 9px #e8bf5a55)}
+.official-gifts span:nth-child(2){font-size:30px;animation:official-sparkle 3s ease-in-out infinite}
+.official-account p{margin:8px 0 0;color:#c9c2ac;font-size:11px;letter-spacing:.3px}
+@keyframes official-card-enter{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+@keyframes official-shimmer{0%,65%{transform:translateX(-70%)}100%{transform:translateX(70%)}}
+@keyframes official-avatar-glow{from{box-shadow:0 0 0 5px #d9b85f14,0 0 20px #d9b85f30}to{box-shadow:0 0 0 8px #d9b85f25,0 0 34px #d9b85f66}}
+@keyframes official-sparkle{0%,100%{opacity:.65;transform:scale(.92) rotate(-8deg)}50%{opacity:1;transform:scale(1.12) rotate(8deg)}}
+@keyframes status-pulse{50%{opacity:.5;box-shadow:0 0 3px #55df83}}
+@media(max-width:900px){.directory-layout{grid-template-columns:1fr;gap:14px}.official-account{min-height:0;padding:18px 16px}.official-avatar-wrap{width:112px;height:112px;margin:13px auto 10px}.official-avatar{width:86px;height:86px}.official-gifts{margin:10px 0 5px}.official-account p{margin-top:5px}}
+@media(prefers-reduced-motion:reduce){.official-account,.official-account::after,.official-avatar-wrap,.avatar-sparkle,.official-gifts span,.status-dot{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -158,6 +188,20 @@ input:focus{border-color:#40bd70;box-shadow:0 0 0 2px #40bd7033,0 0 14px #40bd70
   <header><h1><span id="typing-title" aria-label="187"></span></h1><p class="subtitle">Minecraft friend group directory</p></header>
   <div class="holiday-ribbon" aria-label="Christmas greeting"><span>🎄</span><strong>MERRY CHRISTMAS</strong><span>❄️</span><i>187 WINTER SEASON</i><span>🎁</span></div>
   <div class="holiday-corners" aria-hidden="true"><span class="holiday-tree">🎄</span><span class="holiday-snowman">☃️</span><span class="holiday-gift">🎁</span><span class="holiday-star">⭐</span></div>
+  <div class="directory-layout">
+    <aside class="official-account" id="official-187-account" aria-label="Official 187 Account">
+      <div class="official-snow official-snow-one">❄</div><div class="official-snow official-snow-two">✦</div>
+      <div class="official-topline"><span>✦ OFFICIAL ✦</span><span>187</span></div>
+      <div class="official-garland" aria-hidden="true">🎄 ✨ 🎄 ✨ 🎄</div>
+      <div class="official-avatar-wrap"><span class="avatar-sparkle">✧</span><img class="official-avatar" src="https://mc-heads.net/avatar/187FriendGroup/128" alt="Minecraft skin for 187FriendGroup" loading="lazy" onerror="this.src='https://mc-heads.net/avatar/187FriendGroup/128'"></div>
+      <div class="official-kicker">THE OFFICIAL</div>
+      <h2>187FriendGroup</h2>
+      <div class="official-divider"><span>❄</span><i></i><span>❄</span></div>
+      <div class="official-status"><span class="status-dot"></span> 187 COMMUNITY ACCOUNT</div>
+      <div class="official-gifts" aria-hidden="true"><span>🎁</span><span>🎄</span><span>🎁</span></div>
+      <p>Season's greetings from the 187 crew.</p>
+    </aside>
+    <div class="directory-main">
   <div class="region-label">Region</div>
   <section class="panel" aria-labelledby="members-heading">
     <div class="topline"><h2 id="members-heading">Members</h2><span class="count" id="count">36 MEMBERS</span></div>
@@ -215,6 +259,8 @@ input:focus{border-color:#40bd70;box-shadow:0 0 0 2px #40bd7033,0 0 14px #40bd70
       <li><div class="member-info"><div class="player-line"><span class="number">36</span><img class="skin" src="https://mc-heads.net/avatar/Reboww/48" alt="" loading="lazy" onerror="this.hidden=true"><span class="name">Reboww</span><span class="region-tag region-eu">EU</span></div><div class="member-stats"><span class="member-stat">Melee <strong>Boosted</strong></span><span class="member-stat">Jump Resets <strong>Boosted</strong></span><span class="member-stat">ShieldBreaks <strong>Boosted</strong></span></div></div></li></ul>
     <p id="empty">No members match that search.</p>
   </section>
+    </div>
+  </div>
   <footer>187 · Minecraft friend group directory</footer>
 </main>
 <script>
