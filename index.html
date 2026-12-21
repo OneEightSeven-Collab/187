@@ -600,13 +600,12 @@ boostToggle.addEventListener('click',()=>{
 resetView.addEventListener('click',()=>{
   search.value='';
   lockedMemberName=null;
-  tierLookupToken++;
-  tierResults.classList.remove('visible');
-  tierResults.innerHTML='';
+  showPlayerProfile(null);
   sortBy.value='overall';
   hideBoosted=false;
   boostToggle.textContent='Hide boosted';
   boostToggle.setAttribute('aria-pressed','false');
+  boostToggle.classList.remove('boost-hidden');
   items.forEach(item=>item.classList.remove('selected'));
   render();
 });
