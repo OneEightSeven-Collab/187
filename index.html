@@ -148,6 +148,29 @@ input:focus{border-color:#40bd70;box-shadow:0 0 0 2px #40bd7033,0 0 14px #40bd70
 /* 187-winter-polish */
 
 
+/* Seamless animated banner blend — preserve the artwork, soften its edges into the page */
+.banner{
+  position:relative;
+  border:0!important;
+  background:transparent;
+  mix-blend-mode:screen;
+  opacity:.82;
+  -webkit-mask-image:radial-gradient(ellipse 94% 92% at 50% 48%,#000 57%,rgba(0,0,0,.88) 72%,transparent 100%);
+  mask-image:radial-gradient(ellipse 94% 92% at 50% 48%,#000 57%,rgba(0,0,0,.88) 72%,transparent 100%);
+  filter:saturate(1.16) contrast(1.06) drop-shadow(0 0 16px #2e9c5830);
+  animation:banner-winter-blend 9s ease-in-out infinite alternate;
+  transition:filter .5s ease,opacity .5s ease;
+}
+@keyframes banner-winter-blend{
+  0%{opacity:.72;filter:saturate(1.08) contrast(1.03) brightness(.94) drop-shadow(0 0 10px #23854a22);transform:scale(.995)}
+  50%{opacity:.88;filter:saturate(1.2) contrast(1.07) brightness(1.04) drop-shadow(0 0 21px #d5b65a35);transform:scale(1.008)}
+  100%{opacity:.78;filter:saturate(1.12) contrast(1.04) brightness(.98) drop-shadow(0 0 15px #b52b3c2b);transform:scale(1)}
+}
+.banner:hover{opacity:.96;filter:saturate(1.28) contrast(1.08) drop-shadow(0 0 24px #37b96b44)}
+@media(prefers-reduced-motion:reduce){
+  .banner{animation:none;opacity:.84;transform:none;transition:none}
+}
+ 
 /* Dedicated festive official-account feature card */
 .directory-layout{display:grid;grid-template-columns:minmax(230px,285px) minmax(0,1fr);align-items:start;gap:22px;margin-top:10px}
 .directory-main{min-width:0}
