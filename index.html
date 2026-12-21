@@ -241,6 +241,51 @@ input:focus{border-color:#40bd70;box-shadow:0 0 0 2px #40bd7033,0 0 14px #40bd70
 @keyframes banner-spectrum-shift{0%{filter:hue-rotate(0deg);opacity:.82}50%{filter:hue-rotate(28deg);opacity:1}100%{filter:hue-rotate(0deg);opacity:.82}}
 @media(prefers-reduced-motion:reduce){.banner-stage .banner,.banner-colour-wash{animation:none!important}.banner-stage .banner{opacity:1!important;filter:saturate(2.4) contrast(1.12) brightness(1.08)!important}}
 
+
+/* 187 usability refresh: navigation, member profile and resource-pack directory */
+.site-nav{display:flex;justify-content:center;gap:10px;margin:8px auto 18px;flex-wrap:wrap}
+.nav-button,.primary-action{border:1px solid #593039;border-radius:10px;padding:11px 20px;background:linear-gradient(145deg,#211116,#101012);color:#f4e8e9;font:inherit;font-weight:800;cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s,background .18s}
+.nav-button:hover,.primary-action:hover{transform:translateY(-2px);border-color:#ff5263;box-shadow:0 7px 22px #e3263633}
+.nav-button.active{background:linear-gradient(120deg,#7d1826,#32131b);border-color:#ff5969;box-shadow:0 0 18px #e3263633}
+#boost-toggle{border-color:#a83a48;background:linear-gradient(120deg,#40151d,#1b1013);font-weight:800}
+#boost-toggle[aria-pressed="true"]{background:linear-gradient(120deg,#174b2b,#10251a);border-color:#42bd70;color:#c9ffda}
+#player-profile-results{display:none;margin:14px 0;padding:15px;border:1px solid #63313a;border-radius:13px;background:radial-gradient(ellipse at 0 0,#44192366,transparent 65%),linear-gradient(145deg,#151014,#09090b);box-shadow:0 12px 28px #0006;animation:smooth-rise .25s ease both}
+#player-profile-results.visible{display:block}
+.profile-card-head{display:flex;align-items:center;gap:12px;position:relative;padding-right:35px}
+.profile-card-head img{width:54px;height:54px;border-radius:10px;border:1px solid #a94350}
+.profile-card-head h3{margin:3px 0;color:#fff;font-size:20px}
+.profile-eyebrow{font-size:9px;letter-spacing:2px;color:#ff8a98;font-weight:900}
+.profile-region{font-size:11px;color:#b8d9c0}
+.profile-close{position:absolute;right:0;top:0;border:1px solid #543039;background:#211116;color:#fff;border-radius:8px;width:30px;height:30px;font-size:20px;cursor:pointer}
+.profile-stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:14px}
+.profile-stat{padding:12px;border:1px solid #34252b;border-radius:9px;background:#100d10}
+.profile-stat span{display:block;color:#b8aab0;font-size:11px}
+.profile-stat strong{display:block;color:#ff8795;font-size:22px;margin-top:4px}
+.packs-view{margin:0 auto 20px;animation:smooth-rise .25s ease both}
+.packs-intro,.pack-note{color:#aaa;font-size:13px;line-height:1.55}
+.pack-add-panel{padding:15px;margin:14px 0;border:1px solid #493039;border-radius:12px;background:linear-gradient(145deg,#171014,#0c0b0e)}
+.pack-add-panel h3{margin:0 0 12px;font-size:15px}
+.pack-form{display:grid;grid-template-columns:1fr 2fr;gap:8px 12px;align-items:center}
+.pack-form label,.pack-search-label{font-size:12px;color:#d4c5ca;font-weight:700}
+.pack-form input,.pack-form select,#pack-search{min-width:0;width:100%;padding:10px;border:1px solid #393039;border-radius:8px;background:#09090b;color:#fff;font:inherit}
+.pack-form input:focus,.pack-form select:focus,#pack-search:focus{outline:2px solid #e32636;outline-offset:2px}
+.pack-form button{grid-column:2;justify-self:start}
+.pack-note{grid-column:1/-1;margin:5px 0 0;font-size:11px}
+.pack-directory{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:12px}
+.pack-member{padding:13px;border:1px solid #30262c;border-radius:11px;background:linear-gradient(145deg,#151014,#0b0b0d);min-width:0}
+.pack-member-head{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.pack-member-head img{width:34px;height:34px;border-radius:8px}
+.pack-member-head strong{font-size:14px}
+.no-packs{margin-left:auto;align-self:flex-start;padding:4px 7px;border-radius:5px;background:#5c1721;color:#ffb3bb;font-size:9px;font-weight:900;letter-spacing:.4px}
+.pack-entry{padding:9px;margin-top:7px;border:1px solid #32262d;border-radius:8px;background:#0b0a0d}
+.pack-entry strong{display:block;font-size:12px;margin-bottom:7px}
+.pack-entry a{color:#ff8c99;font-size:11px;text-decoration:none;font-weight:800}
+.pack-entry a:hover{text-decoration:underline}
+.pack-empty{color:#777;font-size:12px;padding:6px 0}
+[hidden]{display:none!important}
+.holiday-snowman{right:18px;bottom:112px}
+@media(max-width:700px){.profile-stat-grid{gap:5px}.profile-stat{padding:9px}.profile-stat strong{font-size:18px}.pack-form{grid-template-columns:1fr;gap:6px}.pack-form button{grid-column:1}.pack-directory{grid-template-columns:1fr}.holiday-snowman{bottom:96px}}
+
 </style>
 </head>
 <body>
@@ -252,7 +297,8 @@ input:focus{border-color:#40bd70;box-shadow:0 0 0 2px #40bd7033,0 0 14px #40bd70
   <header><h1><span id="typing-title" aria-label="187"></span></h1><p class="subtitle">Minecraft friend group directory</p></header>
   <div class="holiday-ribbon" aria-label="Christmas greeting"><span>🎄</span><strong>MERRY CHRISTMAS</strong><span>❄️</span><i>187 WINTER SEASON</i><span>🎁</span></div>
   <div class="holiday-corners" aria-hidden="true"><span class="holiday-tree">🎄</span><span class="holiday-snowman">☃️</span><span class="holiday-gift">🎁</span><span class="holiday-star">⭐</span></div>
-  <div class="directory-layout">
+  <nav class="site-nav" aria-label="Main navigation"><button type="button" class="nav-button active" id="nav-rankings" aria-current="page">🏆 Rankings</button><button type="button" class="nav-button" id="nav-packs">📦 Resource Packs</button></nav>
+  <div class="directory-layout" id="rankings-view">
     <aside class="official-account" id="official-187-account" aria-label="Official 187 Account">
       <div class="official-snow official-snow-one">❄</div><div class="official-snow official-snow-two">✦</div>
       <div class="official-topline"><span>✦ OFFICIAL ✦</span><span>187</span></div>
@@ -271,7 +317,7 @@ input:focus{border-color:#40bd70;box-shadow:0 0 0 2px #40bd7033,0 0 14px #40bd70
     <div class="topline"><h2 id="members-heading">Members</h2><span class="count" id="count">36 MEMBERS</span></div>
     <label for="search" style="position:absolute;left:-9999px">Search members</label>
     <input id="search" type="search" placeholder="Search members…" autocomplete="off">
-    <section id="tier-search-results" aria-live="polite" aria-label="Player tier search results"></section>
+    <section id="player-profile-results" aria-live="polite" aria-label="Player profile"></section>
     <div class="tools-row" aria-label="Leaderboard controls">
       <label class="sort-label" for="sort-by">Sort by</label>
       <select id="sort-by" aria-label="Sort members by">
@@ -325,7 +371,22 @@ input:focus{border-color:#40bd70;box-shadow:0 0 0 2px #40bd7033,0 0 14px #40bd70
   </section>
     </div>
   </div>
-  <footer>187 · Minecraft friend group directory</footer>
+<section class="panel packs-view" id="packs-view" hidden aria-labelledby="packs-heading">
+  <div class="topline"><h2 id="packs-heading">Resource Packs</h2><span class="count" id="pack-count">36 MEMBERS</span></div>
+  <p class="packs-intro">Browse resource packs shared by 187 members. Add a pack using its direct download URL or a trusted pack page.</p>
+  <div class="pack-add-panel">
+    <h3>Share a resource pack</h3>
+    <form id="pack-form" class="pack-form">
+      <label for="pack-member">Member</label><select id="pack-member" required></select>
+      <label for="pack-name">Pack name</label><input id="pack-name" type="text" maxlength="70" placeholder="e.g. 16x PvP Pack" required>
+      <label for="pack-url">Download or website URL</label><input id="pack-url" type="url" placeholder="https://…" required>
+      <button type="submit" class="primary-action">＋ Add pack</button>
+    </form>
+    <p class="pack-note">Pack links added here are saved in this browser only. This GitHub Pages site has no server-side upload or shared database, so additions won't appear for other visitors unless the site owner adds them to the website.</p>
+  </div>
+  <label class="pack-search-label" for="pack-search">Find a member's packs</label><input id="pack-search" type="search" placeholder="Search members or pack names…">
+  <div id="pack-directory" class="pack-directory"></div>
+</section>\n  <footer>187 · Minecraft friend group directory</footer>
 </main>
 <script>
 (() => {
@@ -489,79 +550,26 @@ items.forEach((item,index)=>{
   });
 });
 
-let tierLookupTimer=null;
-let tierLookupToken=0;
-const tierResults=document.getElementById('tier-search-results');
-const providerLinks=name=>({mctiers:'https://mctiers.net/player/'+encodeURIComponent(name),pvptiers:'https://pvptiers.com/player/'+encodeURIComponent(name),subtiers:'https://subtiers.net/player/'+encodeURIComponent(name)});
-const tierText=entry=>{
-  if(!entry||!entry.tier)return '—';
-  const pos=String(entry.pos)==='0'?'HT':'LT';
-  return (String(entry.retired).toLowerCase()==='true'?'R':'')+pos+entry.tier;
-};
-const renderTierProvider=(label,data,keys)=>{
-  const rankings=data&&data.rankings&&typeof data.rankings==='object'?data.rankings:{};
-  const chips=keys.map(key=>{
-    const entry=rankings[key];
-    const tier=tierText(entry);
-    return '<span class="tier-chip"><em>'+key.replaceAll('_',' ')+'</em><b>'+tier+'</b></span>';
-  }).join('');
-  return '<article class="tier-provider"><h3>'+label+'</h3><div class="tier-modes">'+(chips||'<span class="tier-error">No tier data found</span>')+'</div></article>';
-};
-const showTierSearch=(html)=>{
-  tierResults.innerHTML=html;
-  tierResults.classList.add('visible');
-};
-const lookupPlayerTiers=async name=>{
-  const token=++tierLookupToken;
-  showTierSearch('<div class="tier-loading">Looking up '+name.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))+' on MCTiers, Subtiers and PvPTiers…</div>');
-  const links=providerLinks(name);
-  try{
-    const uuidResponse=await fetch('https://playerdb.co/api/player/minecraft/'+encodeURIComponent(name),{headers:{'Accept':'application/json'}});
-    if(!uuidResponse.ok)throw new Error('Minecraft account lookup failed');
-    const uuidJson=await uuidResponse.json();
-    const player=uuidJson&&uuidJson.data&&uuidJson.data.player;
-    const uuid=player&&(player.raw_id||player.id);
-    if(!uuid)throw new Error('No Minecraft profile found');
-    const cleanUuid=String(uuid).replaceAll('-','');
-    const requests=await Promise.allSettled([
-      fetch('https://mctiers.net/api/v2/profile/'+cleanUuid).then(r=>{if(!r.ok)throw new Error('MCTiers unavailable');return r.json()}),
-      fetch('https://pvptiers.com/api/profile/'+cleanUuid).then(r=>{if(!r.ok)throw new Error('PvPTiers unavailable');return r.json()}),
-      fetch('https://subtiers.net/api/v2/profile/bulk',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({uuids:[cleanUuid]})}).then(r=>{if(!r.ok)throw new Error('Subtiers unavailable');return r.json()})
-    ]);
-    if(token!==tierLookupToken)return;
-    const mc=requests[0].status==='fulfilled'?requests[0].value:null;
-    const pvp=requests[1].status==='fulfilled'?requests[1].value:null;
-    const subResponse=requests[2].status==='fulfilled'?requests[2].value:null;
-    const subPlayers=subResponse&&Array.isArray(subResponse.players)?subResponse.players:[];
-    const sub=subPlayers.find(x=>String(x.uuid||'').replaceAll('-','').toLowerCase()===cleanUuid.toLowerCase())||null;
-    const valid=x=>x&&x.rankings;
-    const safeName=String((player&&player.username)||name).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    const region=(valid(mc)&&mc.region)||(valid(pvp)&&pvp.region)||(valid(sub)&&sub.region)||'Region unavailable';
-    const mcKeys=['vanilla','uhc','pot','nethop','smp','sword','axe','mace'];
-    const pvpKeys=['crystal','sword','uhc','pot','neth_pot','smp','axe','mace'];
-    const subKeys=['minecart','dia_crystal','debuff','elytra','speed','creeper','manhunt','dia_smp','bow','bed','og_vanilla','trident'];
-    const any=requests.some(x=>x.status==='fulfilled');
-    if(!any)throw new Error('Tier providers did not return data');
-    const header='<div class="tier-result-head"><img src="https://mc-heads.net/avatar/'+encodeURIComponent(safeName)+'/48" alt=""><div><strong>'+safeName+'</strong><small>Region: '+String(region).replace(/[&<>"']/g,'')+'</small></div></div>';
-    const body='<div class="tier-provider-grid">'+renderTierProvider('MCTIERS',valid(mc)?mc:null,mcKeys)+renderTierProvider('SUBTIERS',valid(sub)?sub:null,subKeys)+renderTierProvider('PVPTIERS',valid(pvp)?pvp:null,pvpKeys)+'</div>';
-    const footer='<div class="tier-links"><a href="'+links.mctiers+'" target="_blank" rel="noopener">MCTiers profile</a><a href="'+links.subtiers+'" target="_blank" rel="noopener">Subtiers profile</a><a href="'+links.pvptiers+'" target="_blank" rel="noopener">PvPTiers profile</a><a href="https://modrinth.com/mod/tiers" target="_blank" rel="noopener">Tiers mod</a></div>';
-    showTierSearch(header+body+footer);
-  }catch(error){
-    if(token!==tierLookupToken)return;
-    showTierSearch('<div class="tier-error">Could not load live tier data from the providers right now. Try again in a moment, or open the player profiles directly.<div class="tier-links"><a href="'+links.mctiers+'" target="_blank" rel="noopener">MCTiers</a><a href="'+links.subtiers+'" target="_blank" rel="noopener">Subtiers</a><a href="'+links.pvptiers+'" target="_blank" rel="noopener">PvPTiers</a><a href="https://modrinth.com/mod/tiers" target="_blank" rel="noopener">Tiers mod</a></div></div>');
-  }
+
+const profileResults=document.getElementById('player-profile-results');
+const escapeHtml=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const showPlayerProfile=item=>{
+  if(!item){profileResults.classList.remove('visible');profileResults.innerHTML='';return;}
+  const name=item.querySelector('.name').textContent.trim();
+  const region=item.querySelector('.region-tag')?.textContent.trim()||'Unknown';
+  const avatar=item.querySelector('.skin')?.src||'';
+  const stats=[...item.querySelectorAll('.member-stat')].map(el=>el.textContent.trim());
+  profileResults.innerHTML='<div class="profile-card-head"><img src="'+escapeHtml(avatar)+'" alt=""><div><span class="profile-eyebrow">187 MEMBER PROFILE</span><h3>'+escapeHtml(name)+'</h3><span class="profile-region">'+escapeHtml(region)+'</span></div><button type="button" class="profile-close" aria-label="Close profile">×</button></div><div class="profile-stat-grid">'+stats.map(stat=>{const split=stat.match(/^(Melee|Jump Resets|ShieldBreaks)\\s+(.+)$/);return '<div class="profile-stat"><span>'+escapeHtml(split?split[1]:stat)+'</span><strong>'+escapeHtml(split?split[2]:'—')+'</strong></div>';}).join('')+'</div>';
+  profileResults.classList.add('visible');
+  profileResults.querySelector('.profile-close').addEventListener('click',()=>showPlayerProfile(null));
 };
 const searchAndRender=()=>{
   lockedMemberName=null;
   render();
-  clearTimeout(tierLookupTimer);
   const query=search.value.trim().toLowerCase();
   const exact=items.find(item=>item.querySelector('.name').textContent.trim().toLowerCase()===query);
-  if(query.length<3||!exact){tierLookupToken++;tierResults.classList.remove('visible');tierResults.innerHTML='';return;}
-  const name=exact.querySelector('.name').textContent.trim();
-  tierLookupTimer=setTimeout(()=>lookupPlayerTiers(name),350);
+  showPlayerProfile(query.length>=2?exact:null);
 };
-
 search.addEventListener('input',searchAndRender);
 search.addEventListener('keydown',event=>{
   if(event.key!=='Enter')return;
@@ -579,16 +587,14 @@ search.addEventListener('keydown',event=>{
   lockedMemberName=chosen.querySelector('.name').textContent.trim();
   search.value=lockedMemberName;
   render();
-  const chosenName=lockedMemberName;
-  clearTimeout(tierLookupTimer);
-  tierLookupToken++;
-  tierLookupTimer=setTimeout(()=>lookupPlayerTiers(chosenName),100);
+  showPlayerProfile(chosen);
 });
 sortBy.addEventListener('change',render);
 boostToggle.addEventListener('click',()=>{
   hideBoosted=!hideBoosted;
   boostToggle.textContent=hideBoosted?'Show boosted':'Hide boosted';
   boostToggle.setAttribute('aria-pressed',String(hideBoosted));
+  boostToggle.classList.toggle('boost-hidden',hideBoosted);
   render();
 });
 resetView.addEventListener('click',()=>{
@@ -643,5 +649,48 @@ render();
 })();
 </script>
 
+
+<script>
+(() => {
+ const rankings=document.getElementById('rankings-view'), packs=document.getElementById('packs-view');
+ const rankBtn=document.getElementById('nav-rankings'), packBtn=document.getElementById('nav-packs');
+ const show=view=>{
+  const isPacks=view==='packs';
+  rankings.hidden=isPacks;packs.hidden=!isPacks;
+  rankBtn.classList.toggle('active',!isPacks);packBtn.classList.toggle('active',isPacks);
+  rankBtn.toggleAttribute('aria-current',!isPacks);packBtn.toggleAttribute('aria-current',isPacks);
+ };
+ rankBtn.addEventListener('click',()=>show('rankings'));packBtn.addEventListener('click',()=>show('packs'));
+ const members=[...document.querySelectorAll('#members .name')].map(n=>n.textContent.trim());
+ const memberSelect=document.getElementById('pack-member');
+ members.forEach(name=>{const o=document.createElement('option');o.value=name;o.textContent=name;memberSelect.appendChild(o)});
+ const form=document.getElementById('pack-form'), nameInput=document.getElementById('pack-name'), urlInput=document.getElementById('pack-url');
+ const search=document.getElementById('pack-search'), directory=document.getElementById('pack-directory'), count=document.getElementById('pack-count');
+ const key='187-resource-packs-v1';
+ const read=()=>{try{const data=JSON.parse(localStorage.getItem(key)||'{}');return data&&typeof data==='object'?data:{}}catch{return {}}};
+ const escape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const draw=()=>{
+  const data=read(),q=search.value.trim().toLowerCase();let visible=0;
+  directory.innerHTML=members.filter(member=>(member+' '+(data[member]||[]).map(p=>p.name).join(' ')).toLowerCase().includes(q)).map(member=>{
+   const entries=Array.isArray(data[member])?data[member]:[];visible++;
+   const avatar='https://mc-heads.net/avatar/'+encodeURIComponent(member)+'/48';
+   return '<article class="pack-member"><div class="pack-member-head"><img src="'+avatar+'" alt=""><strong>'+escape(member)+'</strong>'+(entries.length?'':'<span class="no-packs">NO PACKS</span>')+'</div>'+(entries.length?entries.map(p=>'<div class="pack-entry"><strong>'+escape(p.name)+'</strong><a href="'+escape(p.url)+'" target="_blank" rel="noopener noreferrer">Open / download pack ↗</a></div>').join(''):'<div class="pack-empty">No resource packs added yet.</div>')+'</article>';
+  }).join('');
+  count.textContent=visible+' MEMBERS';
+  if(!directory.innerHTML)directory.innerHTML='<p class="pack-empty">No members match your search.</p>';
+ };
+ form.addEventListener('submit',event=>{
+  event.preventDefault();
+  const member=memberSelect.value,name=nameInput.value.trim(),url=urlInput.value.trim();
+  let parsed;try{parsed=new URL(url)}catch{alert('Enter a valid pack URL.');return}
+  if(!['http:','https:'].includes(parsed.protocol)){alert('Only http and https links are supported.');return}
+  const data=read();if(!Array.isArray(data[member]))data[member]=[];
+  data[member].push({name,url:parsed.href});
+  try{localStorage.setItem(key,JSON.stringify(data))}catch{alert('This browser could not save the pack link.');return}
+  nameInput.value='';urlInput.value='';search.value='';draw();
+ });
+ search.addEventListener('input',draw);draw();
+})();
+</script>
 </body>
 </html>
