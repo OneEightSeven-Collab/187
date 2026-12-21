@@ -65,6 +65,8 @@ li:focus-visible{outline:2px solid #e32636;outline-offset:2px}
 li.selected{border-color:#e32636;background:linear-gradient(105deg,#211014,#100c0e);box-shadow:0 0 0 1px #e3263628}
 li.selected .name{color:#ff9aa2}
 @media(max-width:420px){.tools-row{gap:6px}.tools-row select,.tools-row button{font-size:10px;padding:6px 8px}}
+
+#tier-search-results{display:none;margin:14px 0 18px;padding:16px;border:1px solid #34343a;border-radius:12px;background:linear-gradient(145deg,#111114,#080809);animation:smooth-rise .28s ease both}#tier-search-results.visible{display:block}.tier-result-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}.tier-result-head img{width:42px;height:42px;border-radius:8px}.tier-result-head strong{font-size:18px}.tier-result-head small{display:block;color:#aaa;margin-top:3px}.tier-provider-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.tier-provider{min-width:0;padding:12px;border:1px solid #29292f;border-radius:10px;background:#0b0b0e}.tier-provider h3{font-size:13px;letter-spacing:.8px;margin:0 0 10px;color:#eee}.tier-modes{display:flex;flex-wrap:wrap;gap:6px}.tier-chip{display:inline-flex;gap:5px;align-items:center;padding:5px 8px;border-radius:6px;background:#19191e;border:1px solid #34343b;font-size:12px}.tier-chip b{color:#fff}.tier-chip em{font-style:normal;color:#aaa}.tier-loading,.tier-error{color:#aaa;font-size:13px}.tier-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;font-size:12px}.tier-links a{color:#ef6671;text-decoration:none}.tier-links a:hover{text-decoration:underline}@media(max-width:650px){.tier-provider-grid{grid-template-columns:1fr}.tier-result-head strong{font-size:16px}}
 </style>
 </head>
 <body>
@@ -77,6 +79,7 @@ li.selected .name{color:#ff9aa2}
     <div class="topline"><h2 id="members-heading">Members</h2><span class="count" id="count">36 MEMBERS</span></div>
     <label for="search" style="position:absolute;left:-9999px">Search members</label>
     <input id="search" type="search" placeholder="Search members…" autocomplete="off">
+    <section id="tier-search-results" aria-live="polite" aria-label="Player tier search results"></section>
     <div class="tools-row" aria-label="Leaderboard controls">
       <label class="sort-label" for="sort-by">Sort by</label>
       <select id="sort-by" aria-label="Sort members by">
@@ -237,7 +240,80 @@ items.forEach((item,index)=>{
     if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleSelected();}
   });
 });
-search.addEventListener('input',render);
+
+let tierLookupTimer=null;
+let tierLookupToken=0;
+const tierResults=document.getElementById('tier-search-results');
+const providerLinks=name=>({mctiers:'https://mctiers.net/player/'+encodeURIComponent(name),pvptiers:'https://pvptiers.com/player/'+encodeURIComponent(name),subtiers:'https://subtiers.net/player/'+encodeURIComponent(name)});
+const tierText=entry=>{
+  if(!entry||!entry.tier)return '—';
+  const pos=String(entry.pos)==='0'?'HT':'LT';
+  return (String(entry.retired).toLowerCase()==='true'?'R':'')+pos+entry.tier;
+};
+const renderTierProvider=(label,data,keys)=>{
+  const rankings=data&&data.rankings&&typeof data.rankings==='object'?data.rankings:{};
+  const chips=keys.map(key=>{
+    const entry=rankings[key];
+    const tier=tierText(entry);
+    return '<span class="tier-chip"><em>'+key.replaceAll('_',' ')+'</em><b>'+tier+'</b></span>';
+  }).join('');
+  return '<article class="tier-provider"><h3>'+label+'</h3><div class="tier-modes">'+(chips||'<span class="tier-error">No tier data found</span>')+'</div></article>';
+};
+const showTierSearch=(html)=>{
+  tierResults.innerHTML=html;
+  tierResults.classList.add('visible');
+};
+const lookupPlayerTiers=async name=>{
+  const token=++tierLookupToken;
+  showTierSearch('<div class="tier-loading">Looking up '+name.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))+' on MCTiers, Subtiers and PvPTiers…</div>');
+  const links=providerLinks(name);
+  try{
+    const uuidResponse=await fetch('https://playerdb.co/api/player/minecraft/'+encodeURIComponent(name),{headers:{'Accept':'application/json'}});
+    if(!uuidResponse.ok)throw new Error('Minecraft account lookup failed');
+    const uuidJson=await uuidResponse.json();
+    const player=uuidJson&&uuidJson.data&&uuidJson.data.player;
+    const uuid=player&&(player.raw_id||player.id);
+    if(!uuid)throw new Error('No Minecraft profile found');
+    const cleanUuid=String(uuid).replaceAll('-','');
+    const requests=await Promise.allSettled([
+      fetch('https://mctiers.net/api/v2/profile/'+cleanUuid).then(r=>{if(!r.ok)throw new Error('MCTiers unavailable');return r.json()}),
+      fetch('https://pvptiers.com/api/profile/'+cleanUuid).then(r=>{if(!r.ok)throw new Error('PvPTiers unavailable');return r.json()}),
+      fetch('https://subtiers.net/api/v2/profile/bulk',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({uuids:[cleanUuid]})}).then(r=>{if(!r.ok)throw new Error('Subtiers unavailable');return r.json()})
+    ]);
+    if(token!==tierLookupToken)return;
+    const mc=requests[0].status==='fulfilled'?requests[0].value:null;
+    const pvp=requests[1].status==='fulfilled'?requests[1].value:null;
+    const subResponse=requests[2].status==='fulfilled'?requests[2].value:null;
+    const subPlayers=subResponse&&Array.isArray(subResponse.players)?subResponse.players:[];
+    const sub=subPlayers.find(x=>String(x.uuid||'').replaceAll('-','').toLowerCase()===cleanUuid.toLowerCase())||null;
+    const valid=x=>x&&x.rankings;
+    const safeName=String((player&&player.username)||name).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const region=(valid(mc)&&mc.region)||(valid(pvp)&&pvp.region)||(valid(sub)&&sub.region)||'Region unavailable';
+    const mcKeys=['vanilla','uhc','pot','nethop','smp','sword','axe','mace'];
+    const pvpKeys=['crystal','sword','uhc','pot','neth_pot','smp','axe','mace'];
+    const subKeys=['minecart','dia_crystal','debuff','elytra','speed','creeper','manhunt','dia_smp','bow','bed','og_vanilla','trident'];
+    const any=requests.some(x=>x.status==='fulfilled');
+    if(!any)throw new Error('Tier providers did not return data');
+    const header='<div class="tier-result-head"><img src="https://mc-heads.net/avatar/'+encodeURIComponent(safeName)+'/48" alt=""><div><strong>'+safeName+'</strong><small>Region: '+String(region).replace(/[&<>"']/g,'')+'</small></div></div>';
+    const body='<div class="tier-provider-grid">'+renderTierProvider('MCTIERS',valid(mc)?mc:null,mcKeys)+renderTierProvider('SUBTIERS',valid(sub)?sub:null,subKeys)+renderTierProvider('PVPTIERS',valid(pvp)?pvp:null,pvpKeys)+'</div>';
+    const footer='<div class="tier-links"><a href="'+links.mctiers+'" target="_blank" rel="noopener">MCTiers profile</a><a href="'+links.subtiers+'" target="_blank" rel="noopener">Subtiers profile</a><a href="'+links.pvptiers+'" target="_blank" rel="noopener">PvPTiers profile</a><a href="https://modrinth.com/mod/tiers" target="_blank" rel="noopener">Tiers mod</a></div>';
+    showTierSearch(header+body+footer);
+  }catch(error){
+    if(token!==tierLookupToken)return;
+    showTierSearch('<div class="tier-error">Could not load live tier data from the providers right now. Try again in a moment, or open the player profiles directly.<div class="tier-links"><a href="'+links.mctiers+'" target="_blank" rel="noopener">MCTiers</a><a href="'+links.subtiers+'" target="_blank" rel="noopener">Subtiers</a><a href="'+links.pvptiers+'" target="_blank" rel="noopener">PvPTiers</a><a href="https://modrinth.com/mod/tiers" target="_blank" rel="noopener">Tiers mod</a></div></div>');
+  }
+};
+const searchAndRender=()=>{
+  render();
+  clearTimeout(tierLookupTimer);
+  const query=search.value.trim().toLowerCase();
+  const exact=items.find(item=>item.querySelector('.name').textContent.trim().toLowerCase()===query);
+  if(query.length<3||!exact){tierLookupToken++;tierResults.classList.remove('visible');tierResults.innerHTML='';return;}
+  const name=exact.querySelector('.name').textContent.trim();
+  tierLookupTimer=setTimeout(()=>lookupPlayerTiers(name),350);
+};
+
+search.addEventListener('input',searchAndRender);
 sortBy.addEventListener('change',render);
 boostToggle.addEventListener('click',()=>{
   hideBoosted=!hideBoosted;
@@ -247,6 +323,9 @@ boostToggle.addEventListener('click',()=>{
 });
 resetView.addEventListener('click',()=>{
   search.value='';
+  tierLookupToken++;
+  tierResults.classList.remove('visible');
+  tierResults.innerHTML='';
   sortBy.value='overall';
   hideBoosted=false;
   boostToggle.textContent='Hide boosted';
