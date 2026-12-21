@@ -115,6 +115,38 @@ li.selected .name{color:#ff9aa2}
 @media(max-width:700px){.holiday-corners{display:none}.holiday-ribbon{gap:7px;padding:8px 12px;margin:8px auto 16px;letter-spacing:1px}.holiday-ribbon strong{font-size:11px}.holiday-ribbon i{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.holiday-ribbon,.holiday-corners span{animation:none!important}}
 
+
+/* 187 winter polish — festive accents, keeping the original dark look */
+:root{--red:#ff3348;--panel:#0c100e;--line:#315b3b}
+body{background:radial-gradient(ellipse at 12% 18%,#174b2a 0%,transparent 34%),radial-gradient(ellipse at 88% 68%,#4b1019 0%,transparent 38%),radial-gradient(ellipse at 50% 100%,#5b42151c 0%,transparent 42%),#030504}
+body::before{background:radial-gradient(circle at 25% 35%,#ff30452a 0,transparent 22%),radial-gradient(circle at 76% 58%,#1dbb6528 0,transparent 25%),radial-gradient(circle at 50% 8%,#ffd36a12 0,transparent 19%);filter:blur(30px)}
+.banner{border:0!important;mix-blend-mode:screen;opacity:.91;filter:saturate(1.22) contrast(1.08) drop-shadow(0 8px 18px #e4bd5930);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 9%,#000 88%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0%,#000 9%,#000 88%,transparent 100%);transition:filter .5s ease}
+.banner:hover{filter:saturate(1.42) contrast(1.1) drop-shadow(0 0 22px #2ba85a55)}
+h1{background:linear-gradient(180deg,#fff9e8 0%,#ffe0a0 36%,#b9f4ca 72%,#fff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 25px #f4c75b42}
+.subtitle{color:#c7d9cb}
+#holiday-lights{opacity:1;filter:drop-shadow(0 3px 8px #000)}
+#holiday-lights::before{border-bottom-color:#3b9a59;box-shadow:0 2px 0 #6d1b29}
+#holiday-lights::after{background-image:radial-gradient(ellipse at 12px 16px,#fff6d1 0 3px,#f3c65c 4px,transparent 8px),radial-gradient(ellipse at 12px 16px,#d9ffe4 0 3px,#25c66a 4px,transparent 8px),radial-gradient(ellipse at 12px 16px,#ffe0e2 0 3px,#f02e48 4px,transparent 8px),radial-gradient(ellipse at 12px 16px,#e1eaff 0 3px,#6e9cff 4px,transparent 8px);background-size:104px 34px,104px 34px,104px 34px,104px 34px;background-position:0 0,26px 3px,52px 0,78px 3px;background-repeat:repeat-x;animation:light-twinkle 1.35s steps(2,end) infinite alternate}
+.panel{background:linear-gradient(145deg,#101b13f5,#0b0d0cf5 52%,#1b0c11f5);border-color:#376b46;box-shadow:inset 0 1px 0 #ffffff12,0 0 28px #1b9b4b20,0 12px 35px #0009}
+li{position:relative;overflow:hidden;border:1px solid #3d7049!important;background:linear-gradient(112deg,#14291b 0%,#0c100d 43%,#281016 100%)!important;box-shadow:inset 0 1px 0 #ffffff12,0 5px 18px #0009,0 0 12px #23834c22;animation:winter-card-in .55s both}
+li::before{background:linear-gradient(115deg,#ff405766,#f4d47a66 25%,#35c97877 52%,#ff405766)!important;background-size:220% 100%!important;animation:winter-border-flow 6s linear infinite}
+li::after{content:"";position:absolute;pointer-events:none;inset:0;background:radial-gradient(circle at 9% 0%,#fff4d522 0 2px,transparent 3px),radial-gradient(circle at 88% 100%,#5be58b20 0 2px,transparent 3px);opacity:.85}
+li:hover{border-color:#f1c968!important;background:linear-gradient(112deg,#1b3b25,#111713 42%,#35121a)!important;box-shadow:inset 0 1px 0 #ffffff20,0 8px 24px #000b,0 0 22px #28bd6940,0 0 10px #ff405522}
+li.selected{border-color:#f3c765!important;background:linear-gradient(110deg,#1a3924,#172016 48%,#3a1119)!important;box-shadow:0 0 0 1px #f3c76555,0 0 22px #f3c76530}
+.name{text-shadow:0 0 12px #c7f7d022}
+.count,.member-stat strong{color:#ffd16b}
+input:focus{border-color:#40bd70;box-shadow:0 0 0 2px #40bd7033,0 0 14px #40bd7022}
+.holiday-ribbon{border-color:#c9a64f;background:linear-gradient(110deg,#174a2be8,#18100fe8 52%,#651522e8);box-shadow:0 0 20px #d6b45d32,inset 0 0 14px #ffffff12}
+.holiday-corners::before,.holiday-corners::after{position:fixed;bottom:16px;z-index:2;pointer-events:none;font-size:clamp(25px,3.2vw,42px);filter:drop-shadow(0 0 10px #e6c66b66);animation:winter-decor-float 4.5s ease-in-out infinite}
+.holiday-corners::before{content:"🎄";left:clamp(10px,2vw,28px)}
+.holiday-corners::after{content:"🎁";right:clamp(10px,2vw,28px);animation-delay:-2.2s}
+@keyframes winter-border-flow{to{background-position:220% 0}}
+@keyframes winter-card-in{from{opacity:.65;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes winter-decor-float{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-10px) rotate(4deg)}}
+@media(max-width:700px){.holiday-corners::before,.holiday-corners::after{display:none}.banner{max-height:240px}}
+@media(prefers-reduced-motion:reduce){li,li::before,.holiday-corners::before,.holiday-corners::after{animation:none!important}.banner{transition:none}}
+/* 187-winter-polish */
+
 </style>
 </head>
 <body>
