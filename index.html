@@ -203,6 +203,7 @@ const boostToggle=document.getElementById('boost-toggle');
 const resetView=document.getElementById('reset-view');
 const originalOrder=[...items];
 let hideBoosted=false;
+let lockedMemberName=null;
 const statValues=item=>[...item.querySelectorAll('.member-stat strong')].map(el=>el.textContent.trim());
 const score=item=>{
   const values=statValues(item);
@@ -220,7 +221,8 @@ const render=()=>{
     list.appendChild(item);
     item.querySelector('.number').textContent=String(index+1).padStart(2,'0');
     const boosted=statValues(item).some(value=>value.toLowerCase()==='boosted');
-    const matches=item.textContent.toLowerCase().includes(query);
+    const memberName=item.querySelector('.name').textContent.trim();
+    const matches=lockedMemberName ? memberName.toLowerCase()===lockedMemberName.toLowerCase() : item.textContent.toLowerCase().includes(query);
     item.hidden=!matches||(hideBoosted&&boosted);
   });
   const visible=sorted.filter(item=>!item.hidden).length;
@@ -304,6 +306,7 @@ const lookupPlayerTiers=async name=>{
   }
 };
 const searchAndRender=()=>{
+  lockedMemberName=null;
   render();
   clearTimeout(tierLookupTimer);
   const query=search.value.trim().toLowerCase();
@@ -314,6 +317,27 @@ const searchAndRender=()=>{
 };
 
 search.addEventListener('input',searchAndRender);
+search.addEventListener('keydown',event=>{
+  if(event.key!=='Enter')return;
+  event.preventDefault();
+  const query=search.value.trim().toLowerCase();
+  if(!query)return;
+  const candidates=items.filter(item=>{
+    const name=item.querySelector('.name').textContent.trim().toLowerCase();
+    return name===query||name.startsWith(query)||name.includes(query);
+  });
+  const exact=candidates.find(item=>item.querySelector('.name').textContent.trim().toLowerCase()===query);
+  const starts=candidates.filter(item=>item.querySelector('.name').textContent.trim().toLowerCase().startsWith(query));
+  const chosen=exact||(starts.length===1?starts[0]:(candidates.length===1?candidates[0]:null));
+  if(!chosen)return;
+  lockedMemberName=chosen.querySelector('.name').textContent.trim();
+  search.value=lockedMemberName;
+  render();
+  const chosenName=lockedMemberName;
+  clearTimeout(tierLookupTimer);
+  tierLookupToken++;
+  tierLookupTimer=setTimeout(()=>lookupPlayerTiers(chosenName),100);
+});
 sortBy.addEventListener('change',render);
 boostToggle.addEventListener('click',()=>{
   hideBoosted=!hideBoosted;
@@ -323,6 +347,7 @@ boostToggle.addEventListener('click',()=>{
 });
 resetView.addEventListener('click',()=>{
   search.value='';
+  lockedMemberName=null;
   tierLookupToken++;
   tierResults.classList.remove('visible');
   tierResults.innerHTML='';
