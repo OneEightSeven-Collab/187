@@ -11,10 +11,19 @@
 body{margin:0;min-height:100vh;background:#000;color:var(--text);font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
 #particle-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 main{position:relative;z-index:1}
+@keyframes smooth-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.banner{animation:smooth-rise .75s cubic-bezier(.2,.7,.2,1) both}
+header{animation:smooth-rise .75s .12s cubic-bezier(.2,.7,.2,1) both}
+.panel{animation:smooth-rise .75s .22s cubic-bezier(.2,.7,.2,1) both}
+footer{animation:smooth-rise .65s .38s cubic-bezier(.2,.7,.2,1) both}
+#members li{animation:smooth-rise .55s calc(.3s + var(--item-index, 0) * 35ms) cubic-bezier(.2,.7,.2,1) both}
 #typing-title{display:inline-block;min-width:3ch}
 #typing-title::after{content:"";display:inline-block;width:3px;height:.78em;margin-left:7px;background:var(--red);vertical-align:-.02em;animation:cursor-blink .8s steps(1) infinite}
 @keyframes cursor-blink{50%{opacity:0}}
-@media(prefers-reduced-motion:reduce){#typing-title::after{animation:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){
+  #typing-title::after{animation:none;opacity:1}
+  .banner,header,.panel,footer,#members li{animation:none;opacity:1;transform:none}
+}
 main{width:min(1100px,calc(100% - 32px));margin:0 auto;padding:28px 0 48px}
 .banner{display:block;width:100%;height:auto;max-height:340px;object-fit:cover;object-position:center;border:1px solid #1e1e1e}
 header{text-align:center;padding:26px 0 30px}
@@ -149,6 +158,7 @@ footer{text-align:center;color:#777;font-size:12px;margin-top:22px}
 })();
 const search=document.getElementById('search');
 const items=[...document.querySelectorAll('#members li')];
+items.forEach((item,index)=>item.style.setProperty('--item-index',index));
 const count=document.getElementById('count');
 const empty=document.getElementById('empty');
 search.addEventListener('input',()=>{
