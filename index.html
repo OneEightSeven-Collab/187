@@ -148,6 +148,25 @@ input:focus{border-color:#40bd70;box-shadow:0 0 0 2px #40bd7033,0 0 14px #40bd70
 /* 187-winter-polish */
 
 
+/* Ultra-soft banner integration: dissolve the artwork into the ambient page */
+.banner{
+  width:min(100%,980px);
+  margin-inline:auto;
+  opacity:.58;
+  mix-blend-mode:screen;
+  -webkit-mask-image:radial-gradient(ellipse 78% 76% at 50% 49%,#000 24%,rgba(0,0,0,.82) 43%,rgba(0,0,0,.42) 66%,transparent 91%);
+  mask-image:radial-gradient(ellipse 78% 76% at 50% 49%,#000 24%,rgba(0,0,0,.82) 43%,rgba(0,0,0,.42) 66%,transparent 91%);
+  filter:saturate(.9) contrast(.98) brightness(.82) blur(.35px);
+  animation:banner-dissolve 13s ease-in-out infinite;
+}
+@keyframes banner-dissolve{
+  0%,100%{opacity:.48;filter:saturate(.82) contrast(.96) brightness(.76) blur(.55px);transform:scale(.99)}
+  35%{opacity:.66;filter:saturate(1.02) contrast(1) brightness(.88) blur(.25px);transform:scale(1.006)}
+  70%{opacity:.54;filter:saturate(.9) contrast(.98) brightness(.81) blur(.45px);transform:scale(.998)}
+}
+.banner:hover{opacity:.72;filter:saturate(1.05) contrast(1.02) brightness(.92) blur(0);transition:opacity .7s ease,filter .7s ease}
+@media(prefers-reduced-motion:reduce){.banner{animation:none;opacity:.56;transform:none;filter:saturate(.9) contrast(.98) brightness(.82)}}
+ 
 /* Seamless animated banner blend — preserve the artwork, soften its edges into the page */
 .banner{
   position:relative;
